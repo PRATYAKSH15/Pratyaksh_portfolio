@@ -23,7 +23,7 @@ export const profile = {
   availability: "Available for SDE & AI Engineer roles",
   email: "pratyaksh1594@gmail.com",
   resumeUrl:
-    "https://drive.google.com/file/d/1f_tVjlefw_WFc0gBkleYe_H84luB5oj8/view?usp=sharing",
+    "https://drive.google.com/file/d/1J89NbWHbkg9PKcaBhe-qsu38JQQ3n7P1/view?usp=drive_link",
   socials: {
     github: "https://github.com/PRATYAKSH15",
     linkedin: "https://www.linkedin.com/in/pratyaksh-989922256/",
