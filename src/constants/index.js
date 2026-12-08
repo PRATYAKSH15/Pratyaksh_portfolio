@@ -1,7 +1,9 @@
 import {
   amazon,
+  architech,
   gssoc,
   samavedalogo,
+  wisenest,
   ibm,
   review,
   nutri,
@@ -17,7 +19,7 @@ import {
 export const profile = {
   name: "Pratyaksh",
   role: "Software Engineer & AI Builder",
-  currentStatus: "SDE Intern @ Samaveda Capital",
+  currentStatus: "SDE Intern @ Architech Labs",
   education: "B.Tech IT · USICT, GGSIPU",
   location: "New Delhi, India",
   availability: "Available for SDE & AI Engineer roles",
@@ -50,6 +52,34 @@ export const heroStats = [
 ];
 
 export const experiences = [
+  {
+    title: "Software Development Engineer (SDE) Intern",
+    company_name: "Architech Labs",
+    icon: architech,
+    iconBg: "#0D0E13",
+    date: "Nov 2026 – Present",
+    location: "Gurugram",
+    points: [
+      "Build full-stack features with Next.js, TypeScript frontend and Express.js backend, shipping to production via GitHub.",
+      "Model and query SQL (PostgreSQL) and NoSQL (MongoDB) databases; optimize queries and indexing for 30% faster reads.",
+      "Built AI-powered features with LangChain, RAG and LLM APIs, improving answer accuracy by 50% via prompt engineering and retrieval tuning.",
+    ],
+    tags: ["Next.js", "TypeScript", "Express.js", "PostgreSQL", "MongoDB", "LangChain", "RAG"],
+  },
+  {
+    title: "Full-Stack Developer",
+    company_name: "WiseNest Wealth",
+    icon: wisenest,
+    iconBg: "#ffffff",
+    date: "Aug 2026 – Oct 2026",
+    location: "New Delhi",
+    points: [
+      "Designed and launched the production web platform for WiseNest Wealth, an AMFI-registered mutual fund and wealth advisory firm.",
+      "Crafted interactive SIP step-up calculators, goal-based portfolio planners, and risk-profiling workflows for retail investors.",
+      "Developed responsive product showcases across mutual funds, corporate FDs, and insurance with SEO and fast page performance.",
+    ],
+    tags: ["Full Stack", "Web Platform", "Interactive Calculators", "SEO", "Performance"],
+  },
   {
     title: "SDE Intern",
     company_name: "Samaveda Capital",

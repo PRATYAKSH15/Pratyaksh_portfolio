@@ -7,8 +7,10 @@ import guidelyai from "./guidelyai.webp";
 import mindnest from "./mindnest.webp";
 
 import amazon from "./company/amazon.svg";
+import architech from "./company/architech.webp";
 import gssoc from "./company/gssoc.png";
 import samavedalogo from "./samavedalogo.png";
+import wisenest from "./company/wisenest.webp";
 
 import jobit from "./jobit.webp";
 import tripguide from "./tripguide.webp";
@@ -18,8 +20,10 @@ import auditoragent from "./auditoragent.webp";
 
 export {
   amazon,
+  architech,
   gssoc,
   samavedalogo,
+  wisenest,
   ibm,
   mypic,
   review,

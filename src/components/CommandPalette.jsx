@@ -88,10 +88,10 @@ const CommandPalette = ({ isOpen, setIsOpen }) => {
       id: "nav-experience",
       category: "Navigation",
       title: "Experience",
-      subtitle: "Samaveda Capital, Amazon MLSS, GSSoC, IBM",
+      subtitle: "Architech Labs, WiseNest Wealth, Samaveda Capital, Amazon MLSS",
       icon: <Briefcase className="w-4 h-4 text-[#8B7CFF]" />,
       action: () => scrollToSection("experience"),
-      keywords: ["experience", "jobs", "work", "internship", "samaveda", "amazon"],
+      keywords: ["experience", "jobs", "work", "internship", "architech", "wisenest", "samaveda", "amazon"],
     },
     {
       id: "nav-projects",

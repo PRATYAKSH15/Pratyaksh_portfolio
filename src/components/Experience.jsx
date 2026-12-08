@@ -32,11 +32,14 @@ const ExperienceRow = ({ experience, index, theme }) => {
           {/* Left Metadata Column */}
           <div className="md:col-span-4 flex flex-col justify-between gap-4 md:border-r md:border-white/[0.06] md:pr-6">
             <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-xl bg-[#0D0F13] border border-white/[0.1] p-2 flex items-center justify-center shrink-0">
+              <div
+                className="w-11 h-11 rounded-xl border border-white/[0.1] p-1.5 flex items-center justify-center shrink-0 overflow-hidden"
+                style={{ backgroundColor: experience.iconBg || "#0D0F13" }}
+              >
                 <img
                   src={experience.icon}
                   alt={experience.company_name}
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-contain rounded-md"
                 />
               </div>
               <div className="min-w-0">
