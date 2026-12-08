@@ -12,7 +12,7 @@ import {
   MapPin,
   Terminal,
 } from "lucide-react";
-import { FaGithub, FaLinkedin, FaXTwitter, FaCode } from "react-icons/fa6";
+import { FaGithub, FaLinkedin, FaXTwitter, FaCode, FaNodeJs } from "react-icons/fa6";
 import {
   SiLeetcode,
   SiNextdotjs,
@@ -25,19 +25,34 @@ import {
   SiMongodb,
   SiDocker,
   SiPytorch,
+  SiExpress,
+  SiSupabase,
+  SiRedis,
+  SiCloudflare,
+  SiTailwindcss,
+  SiOpenai,
+  SiCplusplus,
 } from "react-icons/si";
 
 const coreStackStrip = [
   { name: "Next.js", icon: <SiNextdotjs className="w-4 h-4" /> },
-  { name: "TypeScript", icon: <SiTypescript className="w-4 h-4" /> },
   { name: "React", icon: <SiReact className="w-4 h-4" /> },
+  { name: "TypeScript", icon: <SiTypescript className="w-4 h-4" /> },
+  { name: "Node.js", icon: <FaNodeJs className="w-4 h-4" /> },
+  { name: "Express.js", icon: <SiExpress className="w-4 h-4" /> },
   { name: "FastAPI", icon: <SiFastapi className="w-4 h-4" /> },
   { name: "Python", icon: <SiPython className="w-4 h-4" /> },
+  { name: "C++", icon: <SiCplusplus className="w-4 h-4" /> },
   { name: "LangChain", icon: <SiLangchain className="w-4 h-4" /> },
-  { name: "PostgreSQL", icon: <SiPostgresql className="w-4 h-4" /> },
-  { name: "MongoDB", icon: <SiMongodb className="w-4 h-4" /> },
-  { name: "Docker", icon: <SiDocker className="w-4 h-4" /> },
+  { name: "OpenAI", icon: <SiOpenai className="w-4 h-4" /> },
   { name: "PyTorch", icon: <SiPytorch className="w-4 h-4" /> },
+  { name: "PostgreSQL", icon: <SiPostgresql className="w-4 h-4" /> },
+  { name: "Supabase", icon: <SiSupabase className="w-4 h-4" /> },
+  { name: "MongoDB", icon: <SiMongodb className="w-4 h-4" /> },
+  { name: "Redis", icon: <SiRedis className="w-4 h-4" /> },
+  { name: "Cloudflare", icon: <SiCloudflare className="w-4 h-4" /> },
+  { name: "Docker", icon: <SiDocker className="w-4 h-4" /> },
+  { name: "Tailwind CSS", icon: <SiTailwindcss className="w-4 h-4" /> },
 ];
 
 const pipelineStages = [
@@ -354,20 +369,38 @@ const Hero = () => {
           transition={{ duration: 0.55, delay: 0.2 }}
           className="mt-14 sm:mt-16 pt-8 border-t border-white/[0.07]"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#656D7A] shrink-0">
               Core Stack
             </span>
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-              {coreStackStrip.map((tech) => (
-                <div
-                  key={tech.name}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#12151B] border border-white/[0.07] text-[#9299A6] hover:text-[#F5F7FA] hover:border-white/[0.15] transition-colors text-xs font-medium"
-                >
-                  <span className="text-[#9299A6]">{tech.icon}</span>
-                  <span>{tech.name}</span>
-                </div>
-              ))}
+            <div
+              className="relative flex-1 overflow-hidden"
+              style={{
+                maskImage:
+                  "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
+              }}
+            >
+              <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+                {[0, 1].map((copy) => (
+                  <div
+                    key={copy}
+                    aria-hidden={copy === 1}
+                    className="flex items-center gap-2.5 pr-2.5 shrink-0"
+                  >
+                    {coreStackStrip.map((tech) => (
+                      <div
+                        key={`${copy}-${tech.name}`}
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#12151B] border border-white/[0.07] text-[#9299A6] hover:text-[#F5F7FA] hover:border-white/[0.15] transition-colors text-xs font-medium shrink-0"
+                      >
+                        <span className="text-[#9299A6]">{tech.icon}</span>
+                        <span>{tech.name}</span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </motion.div>
