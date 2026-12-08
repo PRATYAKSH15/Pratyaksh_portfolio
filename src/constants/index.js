@@ -58,13 +58,13 @@ export const experiences = [
     icon: architech,
     iconBg: "#0D0E13",
     date: "Nov 2026 – Present",
-    location: "Gurugram",
+    location: "Gurugram · On-site",
     points: [
-      "Build full-stack features with Next.js, TypeScript frontend and Express.js backend, shipping to production via GitHub.",
-      "Model and query SQL (PostgreSQL) and NoSQL (MongoDB) databases; optimize queries and indexing for 30% faster reads.",
-      "Built AI-powered features with LangChain, RAG and LLM APIs, improving answer accuracy by 50% via prompt engineering and retrieval tuning.",
+      "Shipping scalable, responsive full-stack features across Next.js, React.js, and TypeScript.",
+      "Building Node.js backend APIs paired with Supabase and PostgreSQL for structured data modeling and operations.",
+      "Deploying serverless edge logic via Cloudflare Workers while containerizing dev workflows with Docker and GitHub.",
     ],
-    tags: ["Next.js", "TypeScript", "Express.js", "PostgreSQL", "MongoDB", "LangChain", "RAG"],
+    tags: ["Next.js", "React.js", "TypeScript", "Node.js", "Supabase", "PostgreSQL", "Cloudflare Workers", "Docker"],
   },
   {
     title: "Full-Stack Developer",
@@ -81,7 +81,7 @@ export const experiences = [
     tags: ["Full Stack", "Web Platform", "Interactive Calculators", "SEO", "Performance"],
   },
   {
-    title: "SDE Intern",
+    title: "Software Development Engineer (SDE) Intern",
     company_name: "Samaveda Capital",
     icon: samavedalogo,
     date: "Jan 2026 – June 2026",
