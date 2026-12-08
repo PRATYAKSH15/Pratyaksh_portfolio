@@ -17,6 +17,7 @@ import {
   ScrollProgress,
   ScrollToTop,
   CommandPalette,
+  SectionRail,
 } from "./components";
 
 const MainLayout = () => {
@@ -29,6 +30,7 @@ const MainLayout = () => {
       <SpeedInsights />
       <ScrollProgress />
       <ScrollToTop />
+      <SectionRail />
 
       {/* Global Command Palette Modal */}
       <CommandPalette

@@ -4,6 +4,7 @@ import { experiences } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
 import { useTheme } from "../context/ThemeContext";
+import SpotlightCard from "./SpotlightCard";
 
 const ExperienceRow = ({ experience, index, theme }) => {
   return (
@@ -26,7 +27,7 @@ const ExperienceRow = ({ experience, index, theme }) => {
       </span>
 
       {/* Editorial Card */}
-      <div className="rounded-2xl bg-[#141820] border border-white/[0.08] group-hover:border-white/[0.16] p-6 sm:p-7 transition-all duration-300 shadow-surface">
+      <SpotlightCard className="p-6 sm:p-7">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
           {/* Left Metadata Column */}
           <div className="md:col-span-4 flex flex-col justify-between gap-4 md:border-r md:border-white/[0.06] md:pr-6">
@@ -93,7 +94,7 @@ const ExperienceRow = ({ experience, index, theme }) => {
             )}
           </div>
         </div>
-      </div>
+      </SpotlightCard>
     </motion.article>
   );
 };

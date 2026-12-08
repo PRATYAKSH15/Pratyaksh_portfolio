@@ -3,6 +3,7 @@ import { SectionWrapper } from "../hoc";
 import { styles } from "../styles";
 import { fadeIn, textVariant } from "../utils/motion";
 import { useTheme } from "../context/ThemeContext";
+import SpotlightCard from "./SpotlightCard";
 import {
   FaPython,
   FaJsSquare,
@@ -141,42 +142,44 @@ const Tech = () => {
           <motion.div
             key={cat.category}
             variants={fadeIn("up", "tween", idx * 0.05, 0.45)}
-            className={`${cat.span} rounded-2xl bg-[#141820] border border-white/[0.08] hover:border-white/[0.16] p-6 transition-all duration-300 shadow-surface flex flex-col justify-between`}
+            className={cat.span}
           >
-            <div>
-              <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/[0.06]">
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className="w-8 h-8 rounded-lg bg-[#0D0F13] border border-white/[0.08] flex items-center justify-center"
-                    style={{ color: theme.color }}
-                  >
-                    {cat.icon}
-                  </span>
-                  <h3 className="font-display text-base font-semibold text-[#F5F7FA] tracking-tight">
-                    {cat.category}
-                  </h3>
-                </div>
-                <span className="font-mono text-[11px] text-[#656D7A]">
-                  {cat.index}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2">
-                {cat.items.map((item) => (
-                  <div
-                    key={`${cat.category}-${item.name}`}
-                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[#0D0F13] border border-white/[0.06] hover:border-white/[0.15] text-[#F5F7FA] transition-colors"
-                  >
-                    <span className="shrink-0 flex items-center justify-center">
-                      {item.icon}
+            <SpotlightCard className="h-full p-6 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/[0.06]">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className="w-8 h-8 rounded-lg bg-[#0D0F13] border border-white/[0.08] flex items-center justify-center"
+                      style={{ color: theme.color }}
+                    >
+                      {cat.icon}
                     </span>
-                    <span className="text-xs font-medium text-[#9299A6] truncate">
-                      {item.name}
-                    </span>
+                    <h3 className="font-display text-base font-semibold text-[#F5F7FA] tracking-tight">
+                      {cat.category}
+                    </h3>
                   </div>
-                ))}
+                  <span className="font-mono text-[11px] text-[#656D7A]">
+                    {cat.index}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  {cat.items.map((item) => (
+                    <div
+                      key={`${cat.category}-${item.name}`}
+                      className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[#0D0F13] border border-white/[0.06] hover:border-white/[0.15] text-[#F5F7FA] transition-colors"
+                    >
+                      <span className="shrink-0 flex items-center justify-center">
+                        {item.icon}
+                      </span>
+                      <span className="text-xs font-medium text-[#9299A6] truncate">
+                        {item.name}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            </SpotlightCard>
           </motion.div>
         ))}
       </div>

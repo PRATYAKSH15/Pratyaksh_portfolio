@@ -10,6 +10,9 @@ import ScrollProgress from "./ScrollProgress";
 import ScrollToTop from "./ScrollToTop";
 import AccentColorSwitcher from "./AccentColorSwitcher";
 import CommandPalette from "./CommandPalette";
+import SectionRail from "./SectionRail";
+import SpotlightCard from "./SpotlightCard";
+import ProjectDrawer from "./ProjectDrawer";
 
 export {
   Hero,
@@ -24,4 +27,7 @@ export {
   ScrollToTop,
   AccentColorSwitcher,
   CommandPalette,
+  SectionRail,
+  SpotlightCard,
+  ProjectDrawer,
 };

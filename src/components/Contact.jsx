@@ -6,6 +6,7 @@ import { profile } from "../constants";
 import { handleHireMeClick } from "../utils/email";
 import { textVariant } from "../utils/motion";
 import { useTheme } from "../context/ThemeContext";
+import SpotlightCard from "./SpotlightCard";
 import {
   Mail,
   Copy,
@@ -189,32 +190,33 @@ const Contact = () => {
       {/* Social & Profile Channels Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {channels.map((ch) => (
-          <a
-            key={ch.title}
-            href={ch.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group rounded-2xl bg-[#141820] border border-white/[0.08] hover:border-white/[0.18] p-5 transition-all duration-200 flex flex-col justify-between gap-4"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-3.5">
-                <span className="w-9 h-9 rounded-lg bg-[#0D0F13] border border-white/[0.08] flex items-center justify-center text-[#9299A6] group-hover:text-[#F5F7FA] transition-colors">
-                  {ch.icon}
-                </span>
-                <ArrowUpRight className="w-4 h-4 text-[#656D7A] group-hover:text-[#F5F7FA] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-              </div>
+          <SpotlightCard key={ch.title} className="p-5">
+            <a
+              href={ch.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group h-full flex flex-col justify-between gap-4"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3.5">
+                  <span className="w-9 h-9 rounded-lg bg-[#0D0F13] border border-white/[0.08] flex items-center justify-center text-[#9299A6] group-hover:text-[#F5F7FA] transition-colors">
+                    {ch.icon}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-[#656D7A] group-hover:text-[#F5F7FA] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                </div>
 
-              <h3 className="font-display text-base font-semibold text-[#F5F7FA]">
-                {ch.title}
-              </h3>
-              <p className="font-mono text-[11px] text-[#656D7A] mt-0.5 truncate">
-                {ch.handle}
-              </p>
-              <p className="text-xs text-[#9299A6] leading-relaxed mt-2.5">
-                {ch.desc}
-              </p>
-            </div>
-          </a>
+                <h3 className="font-display text-base font-semibold text-[#F5F7FA]">
+                  {ch.title}
+                </h3>
+                <p className="font-mono text-[11px] text-[#656D7A] mt-0.5 truncate">
+                  {ch.handle}
+                </p>
+                <p className="text-xs text-[#9299A6] leading-relaxed mt-2.5">
+                  {ch.desc}
+                </p>
+              </div>
+            </a>
+          </SpotlightCard>
         ))}
       </div>
     </div>

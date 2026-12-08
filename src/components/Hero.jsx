@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { profile, heroStats } from "../constants";
 import { mypic } from "../assets";
 import { useTheme } from "../context/ThemeContext";
+import SpotlightCard from "./SpotlightCard";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -39,6 +40,37 @@ const coreStackStrip = [
   { name: "PyTorch", icon: <SiPytorch className="w-4 h-4" /> },
 ];
 
+const pipelineStages = [
+  {
+    id: "ingest",
+    step: "01",
+    label: "Ingest",
+    stack: "Next.js · FastAPI",
+    detail: "Typed APIs & real-time document or event streams",
+  },
+  {
+    id: "retrieve",
+    step: "02",
+    label: "Retrieve",
+    stack: "RAG · Vector DB",
+    detail: "Semantic chunking & grounded context retrieval",
+  },
+  {
+    id: "reason",
+    step: "03",
+    label: "Reason",
+    stack: "LangChain · LLMs",
+    detail: "Agentic workflows, evaluation & cited outputs",
+  },
+  {
+    id: "ship",
+    step: "04",
+    label: "Ship",
+    stack: "Docker · Cloud",
+    detail: "Containerized production services & PostgreSQL/MongoDB",
+  },
+];
+
 const socialLinks = [
   { name: "GitHub", href: profile.socials.github, icon: <FaGithub className="w-4 h-4" /> },
   { name: "LinkedIn", href: profile.socials.linkedin, icon: <FaLinkedin className="w-4 h-4" /> },
@@ -50,6 +82,7 @@ const socialLinks = [
 const Hero = () => {
   const { theme } = useTheme();
   const [copied, setCopied] = useState(false);
+  const [activeStage, setActiveStage] = useState(0);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(profile.email);
@@ -61,6 +94,8 @@ const Hero = () => {
     const el = document.getElementById("work");
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
+
+  const currentStage = pipelineStages[activeStage];
 
   return (
     <section
@@ -183,14 +218,14 @@ const Hero = () => {
             </div>
           </motion.div>
 
-          {/* Right Column: Engineering Profile & Telemetry Surface */}
+          {/* Right Column: Engineering Profile & Interactive AI Pipeline */}
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 w-full"
           >
-            <div className="rounded-2xl bg-[#12151B] border border-white/[0.09] shadow-surface overflow-hidden">
+            <SpotlightCard className="bg-[#12151B]">
               {/* Top Window Strip */}
               <div className="px-4 py-3 border-b border-white/[0.07] bg-[#0D0F13] flex items-center justify-between">
                 <div className="flex items-center gap-2 font-mono text-[11px] text-[#9299A6]">
@@ -202,8 +237,8 @@ const Hero = () => {
                 </span>
               </div>
 
-              {/* Profile Header */}
-              <div className="p-5 sm:p-6">
+              <div className="p-5 sm:p-6 space-y-5">
+                {/* Profile Header */}
                 <div className="flex items-center gap-4 pb-5 border-b border-white/[0.07]">
                   <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-white/[0.12] bg-[#141820] shrink-0">
                     <img
@@ -225,12 +260,75 @@ const Hero = () => {
                   </div>
                 </div>
 
+                {/* Interactive AI Engineering Pipeline */}
+                <div className="rounded-xl bg-[#0D0F13] border border-white/[0.07] p-3.5">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#656D7A]">
+                      AI Systems Pipeline
+                    </span>
+                    <span
+                      className="font-mono text-[10px]"
+                      style={{ color: theme.color }}
+                    >
+                      {currentStage.stack}
+                    </span>
+                  </div>
+
+                  {/* Connected Node Strip */}
+                  <div className="relative grid grid-cols-4 gap-1.5">
+                    <div
+                      aria-hidden="true"
+                      className="absolute left-4 right-4 top-1/2 -translate-y-1/2 h-px bg-white/[0.08] z-0"
+                    />
+                    <motion.div
+                      aria-hidden="true"
+                      animate={{ x: ["0%", "280%", "0%"] }}
+                      transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                      className="absolute left-4 top-1/2 -translate-y-1/2 w-8 h-[2px] rounded-full z-0 opacity-80"
+                      style={{
+                        background: `linear-gradient(90deg, transparent, ${theme.color}, ${theme.secondary})`,
+                      }}
+                    />
+
+                    {pipelineStages.map((stage, idx) => {
+                      const isSelected = idx === activeStage;
+                      return (
+                        <button
+                          key={stage.id}
+                          type="button"
+                          onMouseEnter={() => setActiveStage(idx)}
+                          onClick={() => setActiveStage(idx)}
+                          className={`relative z-10 px-2 py-2 rounded-lg border text-center transition-all ${
+                            isSelected
+                              ? "bg-[#141820] border-white/[0.2] text-[#F5F7FA]"
+                              : "bg-[#08090B]/90 border-white/[0.07] text-[#9299A6] hover:border-white/[0.15]"
+                          }`}
+                        >
+                          <span
+                            className="block font-mono text-[9px]"
+                            style={{ color: isSelected ? theme.color : "#656D7A" }}
+                          >
+                            {stage.step}
+                          </span>
+                          <span className="block text-[11px] font-medium mt-0.5 truncate">
+                            {stage.label}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <p className="text-[11px] text-[#9299A6] mt-3 leading-snug">
+                    {currentStage.detail}
+                  </p>
+                </div>
+
                 {/* 2x2 Key Engineering Metrics */}
-                <div className="grid grid-cols-2 gap-3 mt-5">
+                <div className="grid grid-cols-2 gap-3">
                   {heroStats.map((item) => (
                     <div
                       key={item.label}
-                      className="p-3.5 rounded-xl bg-[#141820] border border-white/[0.07] hover:border-white/[0.14] transition-colors"
+                      className="p-3.5 rounded-xl bg-[#0D0F13] border border-white/[0.07] hover:border-white/[0.14] transition-colors"
                     >
                       <p
                         className="font-display text-2xl font-semibold tracking-tight"
@@ -244,16 +342,8 @@ const Hero = () => {
                     </div>
                   ))}
                 </div>
-
-                {/* Core Focus Strip */}
-                <div className="mt-5 pt-4 border-t border-white/[0.07] flex items-center justify-between gap-2 text-[11px] font-mono text-[#656D7A]">
-                  <span>Focus</span>
-                  <span className="text-[#9299A6] text-right truncate">
-                    RAG · Agentic AI · Full-Stack Systems
-                  </span>
-                </div>
               </div>
-            </div>
+            </SpotlightCard>
           </motion.div>
         </div>
 
