@@ -1,17 +1,14 @@
 const styles = {
-  paddingX: "sm:px-16 px-6",
-  paddingY: "sm:py-16 py-6",
-  padding: "sm:px-16 px-6 sm:py-16 py-10",
+  paddingX: "sm:px-10 px-5",
+  paddingY: "sm:py-20 py-14",
+  padding: "sm:px-10 px-5 sm:py-20 py-14",
 
-  heroHeadText:
-    "font-extrabold text-slate-900 tracking-tight lg:text-[68px] sm:text-[52px] xs:text-[42px] text-[34px] lg:leading-[80px] leading-tight",
-  heroSubText:
-    "text-slate-600 font-medium lg:text-[22px] sm:text-[20px] xs:text-[18px] text-[16px] lg:leading-[34px]",
-
+  sectionEyebrow:
+    "font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#9299A6]",
   sectionHeadText:
-    "text-slate-900 font-extrabold tracking-tight md:text-[46px] sm:text-[38px] xs:text-[32px] text-[28px]",
-  sectionSubText:
-    "text-xs sm:text-sm font-semibold text-indigo-600 uppercase tracking-widest bg-indigo-50 border border-indigo-200/60 px-3.5 py-1 rounded-full inline-block mb-3",
+    "font-display text-[#F5F7FA] font-semibold tracking-[-0.03em] text-3xl sm:text-4xl lg:text-[44px] leading-[1.12]",
+  sectionDescText:
+    "text-[#9299A6] text-sm sm:text-base leading-relaxed max-w-2xl",
 };
 
-export { styles };
+export { styles };

@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { BrowserRouter } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { ThemeProvider, useTheme } from "./context/ThemeContext";
@@ -11,10 +12,8 @@ import {
   Navbar,
   Tech,
   Works,
-  StarsCanvas,
   Footer,
   Achievements,
-  RippleEffect,
   ScrollProgress,
   ScrollToTop,
   CommandPalette,
@@ -25,11 +24,10 @@ const MainLayout = () => {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
 
   return (
-    <div className="relative z-0 bg-[#f8fafc] text-slate-900 min-h-screen selection:bg-slate-200 selection:text-slate-900 font-sans transition-colors duration-300">
+    <div className="relative min-h-screen bg-[#08090B] text-[#F5F7FA] font-sans overflow-x-hidden">
       <Analytics />
       <SpeedInsights />
       <ScrollProgress />
-      <RippleEffect />
       <ScrollToTop />
 
       {/* Global Command Palette Modal */}
@@ -38,54 +36,76 @@ const MainLayout = () => {
         setIsOpen={setIsCommandPaletteOpen}
       />
 
-      {/* Ambient Decorative Dynamic Light Orbs & Grid Pattern */}
-      <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+      {/* Restrained Atmospheric Background Layer */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+      >
+        {/* Subtle Architectural Grid Masked at Top */}
         <div
-          className="absolute top-[-5%] left-[25%] w-[650px] h-[650px] rounded-full blur-3xl opacity-25 transition-all duration-700"
-          style={{ background: `radial-gradient(circle, ${theme.color} 0%, transparent 70%)` }}
+          className="absolute inset-0 bg-architectural-grid opacity-60"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%)",
+          }}
         />
+
+        {/* Single Top-Center Ambient Spotlight */}
         <div
-          className="absolute top-[35%] right-[-10%] w-[550px] h-[550px] rounded-full blur-3xl opacity-20 transition-all duration-700"
-          style={{ background: `radial-gradient(circle, ${theme.secondaryHex || theme.color} 0%, transparent 70%)` }}
+          className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[460px] rounded-full blur-[120px] opacity-[0.14] transition-colors duration-700"
+          style={{
+            background: `radial-gradient(circle, ${theme.color} 0%, ${theme.secondary} 45%, transparent 75%)`,
+          }}
         />
-        <div
-          className="absolute bottom-[20%] left-[-10%] w-[550px] h-[550px] rounded-full blur-3xl opacity-20 transition-all duration-700"
-          style={{ background: `radial-gradient(circle, ${theme.color} 0%, transparent 70%)` }}
-        />
-        <div className="absolute inset-0 bg-dot-pattern opacity-40" />
+
+        {/* Fine Surface Noise Texture */}
+        <div className="absolute inset-0 bg-noise-overlay opacity-[0.025]" />
       </div>
 
-      {/* Header & Hero */}
-      <div className="relative">
-        <Navbar openCommandPalette={() => setIsCommandPaletteOpen(true)} />
+      {/* Navigation */}
+      <Navbar openCommandPalette={() => setIsCommandPaletteOpen(true)} />
+
+      {/* Main Content */}
+      <main className="relative z-10">
         <Hero />
-      </div>
 
-      {/* Main Sections */}
-      <div className="relative z-10 space-y-4 sm:space-y-8">
-        <Tech />
-        <Experience />
-        <Works />
-        <Achievements />
-      </div>
+        <div className="border-t border-white/[0.05] bg-[#0D0F13]/40">
+          <Experience />
+        </div>
 
-      {/* Contact and Footer */}
-      <div className="relative z-10 mt-16">
-        <Contact />
-        <StarsCanvas />
-        <Footer />
-      </div>
+        <div className="border-t border-white/[0.05]">
+          <Works />
+        </div>
+
+        <div className="border-t border-white/[0.05] bg-[#0D0F13]/40">
+          <Tech />
+        </div>
+
+        <div className="border-t border-white/[0.05]">
+          <Achievements />
+        </div>
+
+        <div className="border-t border-white/[0.05] bg-[#0D0F13]/50">
+          <Contact />
+        </div>
+      </main>
+
+      <Footer />
     </div>
   );
 };
 
 const App = () => {
   return (
-    <ThemeProvider>
-      <BrowserRouter>
-        <MainLayout />
-      </BrowserRouter>
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <BrowserRouter>
+          <MainLayout />
+        </BrowserRouter>
+      </ThemeProvider>
+    </MotionConfig>
   );
 };
 

@@ -1,82 +1,100 @@
-import React from "react";
 import { motion } from "framer-motion";
 import { styles } from "../styles";
 import { experiences } from "../constants";
 import { SectionWrapper } from "../hoc";
-import { textVariant, fadeIn } from "../utils/motion";
+import { fadeIn, textVariant } from "../utils/motion";
 import { useTheme } from "../context/ThemeContext";
-import { Briefcase, Calendar, CheckCircle2, ChevronRight } from "lucide-react";
 
-const ExperienceCard = ({ experience, index, theme }) => {
+const ExperienceRow = ({ experience, index, theme }) => {
   return (
-    <motion.div
-      variants={fadeIn("up", "spring", index * 0.15, 0.7)}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true }}
-      className="relative pl-8 sm:pl-10 pb-12 group last:pb-2"
+    <motion.article
+      variants={fadeIn("up", "tween", index * 0.08, 0.45)}
+      className="group relative pl-7 sm:pl-10 pb-10 last:pb-0"
     >
-      {/* Timeline Continuous Line */}
-      <div className="absolute left-[15px] sm:left-[19px] top-6 bottom-0 w-[2px] bg-slate-200 group-last:hidden" />
+      {/* Vertical Timeline Rail */}
+      <div className="absolute left-[7px] top-3 bottom-0 w-px bg-white/[0.08] group-last:hidden" />
 
-      {/* Timeline Node Icon Badge */}
-      <div
-        className="absolute left-0 top-1.5 w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white border-2 shadow-md flex items-center justify-center overflow-hidden z-10 group-hover:scale-110 transition-transform duration-300"
-        style={{
-          borderColor: theme.color,
-          boxShadow: `0 4px 14px ${theme.color}25`,
-        }}
+      {/* Node Dot */}
+      <span
+        className="absolute left-0 top-2.5 w-[15px] h-[15px] rounded-full bg-[#08090B] border-2 flex items-center justify-center transition-transform duration-200 group-hover:scale-110"
+        style={{ borderColor: theme.color }}
       >
-        <img
-          src={experience.icon}
-          alt={experience.company_name}
-          className="w-5 h-5 sm:w-6 sm:h-6 object-contain"
+        <span
+          className="w-1.5 h-1.5 rounded-full"
+          style={{ backgroundColor: theme.color }}
         />
-      </div>
+      </span>
 
-      {/* Main Experience Content Card */}
-      <div className="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/90 shadow-xs hover:shadow-card-hover transition-all duration-300">
-        {/* Card Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-4 mb-4 border-b border-slate-100">
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-slate-900 text-lg sm:text-xl font-bold tracking-tight">
-                {experience.title}
-              </h3>
-              <span
-                className="text-xs font-semibold px-2.5 py-0.5 rounded-md border"
-                style={{
-                  color: theme.primaryHex,
-                  backgroundColor: `${theme.color}15`,
-                  borderColor: `${theme.color}35`,
-                }}
-              >
-                {experience.company_name}
+      {/* Editorial Card */}
+      <div className="rounded-2xl bg-[#141820] border border-white/[0.08] group-hover:border-white/[0.16] p-6 sm:p-7 transition-all duration-300 shadow-surface">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          {/* Left Metadata Column */}
+          <div className="md:col-span-4 flex flex-col justify-between gap-4 md:border-r md:border-white/[0.06] md:pr-6">
+            <div className="flex items-start gap-3.5">
+              <div className="w-11 h-11 rounded-xl bg-[#0D0F13] border border-white/[0.1] p-2 flex items-center justify-center shrink-0">
+                <img
+                  src={experience.icon}
+                  alt={experience.company_name}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-display text-base font-semibold text-[#F5F7FA] leading-snug">
+                  {experience.company_name}
+                </h3>
+                <p className="text-xs text-[#9299A6] mt-0.5">
+                  {experience.location}
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <span className="inline-block font-mono text-[11px] text-[#9299A6] px-2.5 py-1 rounded-md bg-[#0D0F13] border border-white/[0.07]">
+                {experience.date}
               </span>
             </div>
           </div>
 
-          {/* Date pill */}
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 bg-slate-50 border border-slate-200/60 px-3 py-1.5 rounded-full w-fit">
-            <Calendar className="w-3.5 h-3.5" style={{ color: theme.primaryHex }} />
-            <span>{experience.date}</span>
+          {/* Right Impact & Stack Column */}
+          <div className="md:col-span-8 flex flex-col justify-between gap-5">
+            <div>
+              <h4 className="font-display text-lg sm:text-xl font-semibold text-[#F5F7FA] tracking-tight mb-3.5">
+                {experience.title}
+              </h4>
+
+              <ul className="space-y-2.5">
+                {experience.points.map((point, idx) => (
+                  <li
+                    key={`${experience.company_name}-pt-${idx}`}
+                    className="flex items-start gap-3 text-sm text-[#9299A6] leading-relaxed"
+                  >
+                    <span
+                      className="w-1.5 h-1.5 rounded-full mt-2 shrink-0"
+                      style={{ backgroundColor: theme.color }}
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Tech Tags */}
+            {experience.tags?.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/[0.06]">
+                {experience.tags.map((tag) => (
+                  <span
+                    key={`${experience.company_name}-${tag}`}
+                    className="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-[#0D0F13] border border-white/[0.07] text-[#9299A6]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         </div>
-
-        {/* Bullet Points */}
-        <ul className="space-y-2.5">
-          {experience.points.map((point, idx) => (
-            <li
-              key={`experience-point-${idx}`}
-              className="text-slate-600 text-sm sm:text-[15px] leading-relaxed flex items-start gap-2.5"
-            >
-              <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
-              <span>{point}</span>
-            </li>
-          ))}
-        </ul>
       </div>
-    </motion.div>
+    </motion.article>
   );
 };
 
@@ -84,32 +102,22 @@ const Experience = () => {
   const { theme } = useTheme();
 
   return (
-    <div className="w-full max-w-5xl mx-auto py-8 px-2 sm:px-4">
-      {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-14">
-        <span
-          className="text-xs sm:text-sm font-semibold uppercase tracking-widest px-3.5 py-1 rounded-full inline-block mb-3 border transition-colors"
-          style={{
-            color: theme.primaryHex,
-            backgroundColor: `${theme.color}12`,
-            borderColor: `${theme.color}30`,
-          }}
-        >
-          Career Milestones
-        </span>
-        <h2 className={styles.sectionHeadText}>
-          Work <span className="text-gradient-brand">Experience</span>
+    <div className="w-full">
+      <motion.div variants={textVariant()} className="mb-12">
+        <p className={styles.sectionEyebrow}>01 / EXPERIENCE</p>
+        <h2 className={`${styles.sectionHeadText} mt-2.5`}>
+          Work Experience
         </h2>
-        <p className="mt-3 text-slate-600 text-sm sm:text-base">
-          Proven industry impact from early-stage AI engineering to high-scale open-source and enterprise workflows.
+        <p className={`${styles.sectionDescText} mt-3`}>
+          Shipping production AI systems, scalable full-stack architectures,
+          and open-source engineering across industry and selective programs.
         </p>
-      </div>
+      </motion.div>
 
-      {/* Experience Timeline */}
-      <div className="relative mt-8">
+      <div className="relative">
         {experiences.map((experience, index) => (
-          <ExperienceCard
-            key={`experience-${index}`}
+          <ExperienceRow
+            key={`${experience.company_name}-${index}`}
             experience={experience}
             index={index}
             theme={theme}

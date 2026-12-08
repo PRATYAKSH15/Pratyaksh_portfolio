@@ -1,8 +1,16 @@
-import React from "react";
+import { profile } from "../constants";
+import { useTheme } from "../context/ThemeContext";
+import { ArrowUp } from "lucide-react";
 import { FaGithub, FaLinkedin, FaXTwitter, FaCode } from "react-icons/fa6";
 import { SiLeetcode } from "react-icons/si";
-import { ArrowUp, Heart, Sparkles } from "lucide-react";
-import { useTheme } from "../context/ThemeContext";
+
+const footerSocials = [
+  { name: "GitHub", href: profile.socials.github, icon: <FaGithub className="w-4 h-4" /> },
+  { name: "LinkedIn", href: profile.socials.linkedin, icon: <FaLinkedin className="w-4 h-4" /> },
+  { name: "LeetCode", href: profile.socials.leetcode, icon: <SiLeetcode className="w-4 h-4" /> },
+  { name: "Code360", href: profile.socials.code360, icon: <FaCode className="w-4 h-4" /> },
+  { name: "X", href: profile.socials.twitter, icon: <FaXTwitter className="w-4 h-4" /> },
+];
 
 const Footer = () => {
   const { theme } = useTheme();
@@ -12,96 +20,58 @@ const Footer = () => {
   };
 
   return (
-    <footer className="w-full bg-white border-t border-slate-200/80 text-slate-600 pt-12 pb-8 px-4 sm:px-8 mt-20">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6 pb-8 border-b border-slate-100">
-          {/* Logo & Headline */}
-          <div className="flex flex-col items-center md:items-start text-center md:text-left gap-1">
+    <footer className="w-full border-t border-white/[0.07] bg-[#08090B] py-10 px-5 sm:px-10 mt-10">
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 pb-8 border-b border-white/[0.06]">
+          <div>
             <div className="flex items-center gap-2">
-              <span className="text-xl font-bold tracking-tight text-slate-900">
-                Pratyaksh<span style={{ color: theme.color }}>.</span>
+              <span className="font-display text-base font-semibold text-[#F5F7FA]">
+                pratyaksh<span style={{ color: theme.color }}>.</span>
               </span>
-              <span
-                className="text-xs px-2.5 py-0.5 rounded-full font-semibold border"
-                style={{
-                  backgroundColor: `${theme.color}15`,
-                  color: theme.primaryHex,
-                  borderColor: `${theme.color}30`,
-                }}
-              >
-                Portfolio 2026
+              <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#12151B] border border-white/[0.08] text-[#9299A6]">
+                Portfolio
               </span>
             </div>
-            <p className="text-xs text-slate-500 max-w-sm">
-              Software Engineer & AI Builder · Amazon ML Summer School Alumni · USICT GGSIPU
+            <p className="text-xs text-[#656D7A] mt-1.5">
+              {profile.role} · Amazon MLSS Alumni · {profile.education}
             </p>
           </div>
 
-          {/* Social Icons Bar */}
-          <div className="flex items-center gap-2.5">
-            <a
-              href="https://leetcode.com/PRATYAKSH1594/"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="LeetCode"
-              className="p-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-slate-600 hover:text-amber-500 hover:border-amber-200 hover:bg-amber-50/50 transition-all duration-200"
-            >
-              <SiLeetcode className="w-4 h-4" />
-            </a>
-            <a
-              href="https://www.naukri.com/code360/profile/PRATYAKSH"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Code360"
-              className="p-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-slate-600 hover:text-orange-500 hover:border-orange-200 hover:bg-orange-50/50 transition-all duration-200"
-            >
-              <FaCode className="w-4 h-4" />
-            </a>
-            <a
-              href="https://github.com/PRATYAKSH15"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="GitHub"
-              className="p-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-slate-600 hover:text-slate-900 hover:border-slate-400 hover:bg-slate-100 transition-all duration-200"
-            >
-              <FaGithub className="w-4 h-4" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/pratyaksh-989922256/"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="LinkedIn"
-              className="p-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-slate-600 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50/50 transition-all duration-200"
-            >
-              <FaLinkedin className="w-4 h-4" />
-            </a>
-            <a
-              href="https://x.com/Pratyaksh_1509"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="X (Twitter)"
-              className="p-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-slate-600 hover:text-slate-900 hover:border-slate-400 hover:bg-slate-100 transition-all duration-200"
-            >
-              <FaXTwitter className="w-4 h-4" />
-            </a>
+          <div className="flex items-center gap-2">
+            {footerSocials.map((s) => (
+              <a
+                key={s.name}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.name}
+                title={s.name}
+                className="p-2 rounded-lg bg-[#12151B] hover:bg-[#141820] border border-white/[0.07] hover:border-white/[0.16] text-[#9299A6] hover:text-[#F5F7FA] transition-colors"
+              >
+                {s.icon}
+              </a>
+            ))}
           </div>
         </div>
 
-        {/* Bottom Credits & Back to Top */}
-        <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-          <div className="flex items-center gap-1.5 text-center sm:text-left">
-            <span>© {new Date().getFullYear()} Pratyaksh. Crafted with</span>
-            <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500 inline" />
-            <span>using React, Tailwind CSS, & Vite.</span>
-          </div>
+        <div className="pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs text-[#656D7A]">
+          <p>
+            © {new Date().getFullYear()} {profile.name}. Built with React,
+            Tailwind CSS &amp; Framer Motion.
+          </p>
 
-          <button
-            onClick={scrollToTop}
-            className="flex items-center gap-1 text-slate-600 font-semibold transition-colors hover:opacity-80"
-            style={{ color: theme.primaryHex }}
-          >
-            Back to Top <ArrowUp className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex items-center gap-4">
+            <span className="hidden sm:inline font-mono text-[11px]">
+              Press Ctrl + K for commands
+            </span>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-1 font-medium text-[#9299A6] hover:text-[#F5F7FA] transition-colors"
+            >
+              Back to top <ArrowUp className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

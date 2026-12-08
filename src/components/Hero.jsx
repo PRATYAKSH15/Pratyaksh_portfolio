@@ -1,54 +1,50 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { styles } from "../styles";
+import { profile, heroStats } from "../constants";
 import { mypic } from "../assets";
-import { fadeIn } from "../utils/motion";
-import { Typewriter } from "react-simple-typewriter";
 import { useTheme } from "../context/ThemeContext";
-import { ArrowUpRight, Copy, Check, Sparkles, Mail, Briefcase, Award } from "lucide-react";
-
-// Icons
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Copy,
+  MapPin,
+  Terminal,
+} from "lucide-react";
 import { FaGithub, FaLinkedin, FaXTwitter, FaCode } from "react-icons/fa6";
-import { SiLeetcode } from "react-icons/si";
+import {
+  SiLeetcode,
+  SiNextdotjs,
+  SiTypescript,
+  SiReact,
+  SiFastapi,
+  SiPython,
+  SiLangchain,
+  SiPostgresql,
+  SiMongodb,
+  SiDocker,
+  SiPytorch,
+} from "react-icons/si";
 
-const socialLinks = [
-  {
-    name: "LeetCode",
-    icon: <SiLeetcode size={20} />,
-    url: "https://leetcode.com/PRATYAKSH1594/",
-    color: "hover:text-amber-500 hover:border-amber-200 hover:bg-amber-50/50",
-  },
-  {
-    name: "Code360",
-    icon: <FaCode size={20} />,
-    url: "https://www.naukri.com/code360/profile/PRATYAKSH",
-    color: "hover:text-orange-500 hover:border-orange-200 hover:bg-orange-50/50",
-  },
-  {
-    name: "GitHub",
-    icon: <FaGithub size={20} />,
-    url: "https://github.com/PRATYAKSH15",
-    color: "hover:text-slate-900 hover:border-slate-300 hover:bg-slate-100",
-  },
-  {
-    name: "LinkedIn",
-    icon: <FaLinkedin size={20} />,
-    url: "https://www.linkedin.com/in/pratyaksh-989922256/",
-    color: "hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50/50",
-  },
-  {
-    name: "X (Twitter)",
-    icon: <FaXTwitter size={20} />,
-    url: "https://x.com/Pratyaksh_1509",
-    color: "hover:text-slate-900 hover:border-slate-300 hover:bg-slate-100",
-  },
+const coreStackStrip = [
+  { name: "Next.js", icon: <SiNextdotjs className="w-4 h-4" /> },
+  { name: "TypeScript", icon: <SiTypescript className="w-4 h-4" /> },
+  { name: "React", icon: <SiReact className="w-4 h-4" /> },
+  { name: "FastAPI", icon: <SiFastapi className="w-4 h-4" /> },
+  { name: "Python", icon: <SiPython className="w-4 h-4" /> },
+  { name: "LangChain", icon: <SiLangchain className="w-4 h-4" /> },
+  { name: "PostgreSQL", icon: <SiPostgresql className="w-4 h-4" /> },
+  { name: "MongoDB", icon: <SiMongodb className="w-4 h-4" /> },
+  { name: "Docker", icon: <SiDocker className="w-4 h-4" /> },
+  { name: "PyTorch", icon: <SiPytorch className="w-4 h-4" /> },
 ];
 
-const stats = [
-  { value: "5+", label: "Production AI & RAG", icon: "🤖" },
-  { value: "10+", label: "Full-Stack Workflows", icon: "⚡" },
-  { value: "700+", label: "DSA Problems Solved", icon: "🧠" },
-  { value: "Top 5%", label: "Amazon MLSS (65K+)", icon: "🎯" },
+const socialLinks = [
+  { name: "GitHub", href: profile.socials.github, icon: <FaGithub className="w-4 h-4" /> },
+  { name: "LinkedIn", href: profile.socials.linkedin, icon: <FaLinkedin className="w-4 h-4" /> },
+  { name: "LeetCode", href: profile.socials.leetcode, icon: <SiLeetcode className="w-4 h-4" /> },
+  { name: "Code360", href: profile.socials.code360, icon: <FaCode className="w-4 h-4" /> },
+  { name: "X", href: profile.socials.twitter, icon: <FaXTwitter className="w-4 h-4" /> },
 ];
 
 const Hero = () => {
@@ -56,146 +52,130 @@ const Hero = () => {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText("pratyaksh1594@gmail.com");
+    navigator.clipboard.writeText(profile.email);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2200);
+    setTimeout(() => setCopied(false), 2000);
   };
 
-  const scrollToContact = () => {
-    const el = document.getElementById("contact");
+  const scrollToProjects = () => {
+    const el = document.getElementById("work");
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section className="relative w-full min-h-[92vh] flex flex-col justify-center px-4 sm:px-8 pt-28 pb-16 overflow-hidden">
-      <div className="max-w-7xl mx-auto w-full">
-        {/* Main 2-column Grid Layout */}
-        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-16">
-          
-          {/* Left Column: Headlines, Bio, Stats, CTAs */}
+    <section
+      id="home"
+      className="relative w-full pt-28 sm:pt-32 pb-12 sm:pb-16 px-5 sm:px-10"
+    >
+      <div className="max-w-6xl mx-auto">
+        {/* Asymmetric 12-Column Hero Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Editorial Headline & Narrative */}
           <motion.div
-            variants={fadeIn("right", "spring", 0.1, 0.9)}
-            initial="hidden"
-            animate="show"
-            className="w-full lg:w-[58%] flex flex-col items-center lg:items-start text-center lg:text-left"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 flex flex-col items-start"
           >
-            {/* Live Availability Badge */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs font-semibold shadow-xs mb-6">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            {/* Status & Location Metadata Pill */}
+            <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-1.5 rounded-full bg-[#12151B] border border-white/[0.08] text-xs text-[#9299A6] mb-7">
+              <span className="inline-flex items-center gap-2 text-[#F5F7FA] font-medium">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                </span>
+                {profile.availability}
               </span>
-              <span>Available for SDE & AI Engineer Roles</span>
-            </div>
-
-            {/* Main Headline */}
-            <h1 className="text-slate-900 font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.12]">
-              Hi, I'm <span className="text-gradient-brand">Pratyaksh</span>
-            </h1>
-
-            {/* Sub-headline with dynamic typed roles */}
-            <div className="mt-3 text-lg sm:text-xl lg:text-2xl font-semibold text-slate-700 min-h-[36px] flex items-center justify-center lg:justify-start gap-2">
-              <span className="text-slate-500">Specializing in</span>
-              <span
-                className="font-bold underline underline-offset-4 transition-colors"
-                style={{
-                  color: theme.primaryHex,
-                  textDecorationColor: `${theme.color}60`,
-                }}
-              >
-                <Typewriter
-                  words={[
-                    "Production AI Systems",
-                    "RAG & Agentic Pipelines",
-                    "Full-Stack Web Architectures",
-                    "Next.js, FastAPI & LangChain",
-                  ]}
-                  loop={true}
-                  cursor
-                  cursorStyle="|"
-                  typeSpeed={60}
-                  deleteSpeed={40}
-                  delaySpeed={1600}
-                />
+              <span className="text-white/15 hidden xs:inline">•</span>
+              <span className="inline-flex items-center gap-1 text-[#9299A6]">
+                <MapPin className="w-3 h-3 text-[#656D7A]" />
+                {profile.location}
               </span>
             </div>
 
-            {/* Bio paragraph */}
-            <p className="mt-5 text-slate-600 text-base sm:text-[17px] leading-relaxed max-w-2xl font-normal">
-              B.Tech in Information Technology from <span className="font-semibold text-slate-800">USICT, GGSIPU</span>, 
-              with software engineering experience at <span className="font-semibold text-slate-800">Samaveda Capital</span> building 
-              production RAG & deal automation pipelines. Selected for <span className="font-semibold text-slate-800">Amazon ML Summer School</span> (top 5% of 65,000+ applicants), 
-              building end-to-end full-stack products from idea to production scale.
+            {/* Mono Introduction Eyebrow */}
+            <p
+              className="font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] mb-3.5"
+              style={{ color: theme.color }}
+            >
+              HELLO, I&apos;M PRATYAKSH
             </p>
 
-            {/* Dual CTAs & Quick Email Copy */}
-            <div className="mt-8 flex items-center justify-center lg:justify-start gap-3.5 flex-wrap w-full">
+            {/* Primary Display Headline */}
+            <h1 className="font-display text-[#F5F7FA] font-semibold tracking-[-0.035em] text-4xl sm:text-5xl lg:text-[56px] leading-[1.06]">
+              Building{" "}
+              <span className="text-accent-gradient">intelligent products</span>{" "}
+              through code, creativity &amp; engineering.
+            </h1>
+
+            {/* Supporting Engineering Bio */}
+            <p className="mt-5 text-[#9299A6] text-base sm:text-[17px] leading-[1.65] max-w-2xl">
+              Software Engineer &amp; AI Builder ({profile.education}).{" "}
+              <span className="text-[#F5F7FA] font-medium">
+                {profile.currentStatus}
+              </span>{" "}
+              shipping production RAG workflows, agentic AI pipelines, and
+              scalable full-stack applications with Next.js, FastAPI, and
+              LangChain. Selected for{" "}
+              <span className="text-[#F5F7FA] font-medium">
+                Amazon ML Summer School
+              </span>{" "}
+              (top 5% of 65,000+ applicants).
+            </p>
+
+            {/* Primary CTA Row */}
+            <div className="mt-8 flex flex-wrap items-center gap-3 w-full">
+              <button
+                type="button"
+                onClick={scrollToProjects}
+                className="px-5 py-2.5 rounded-xl bg-[#F5F7FA] hover:bg-white text-[#08090B] text-sm font-semibold transition-all duration-200 flex items-center gap-2 active:scale-[0.98]"
+              >
+                Explore Projects
+                <ArrowRight className="w-4 h-4" />
+              </button>
+
               <a
-                href="https://drive.google.com/file/d/1f_tVjlefw_WFc0gBkleYe_H84luB5oj8/view?usp=sharing"
+                href={profile.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`px-6 py-3 rounded-xl bg-gradient-to-r ${theme.gradientClass} text-white font-semibold text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-1.5`}
-                style={{ boxShadow: `0 4px 15px ${theme.color}35` }}
+                className="px-5 py-2.5 rounded-xl bg-[#141820] hover:bg-[#191E28] border border-white/[0.1] hover:border-white/[0.2] text-[#F5F7FA] text-sm font-medium transition-all duration-200 flex items-center gap-1.5"
               >
-                View Resume <ArrowUpRight className="w-4 h-4" />
+                Resume
+                <ArrowUpRight className="w-4 h-4 text-[#9299A6]" />
               </a>
 
               <button
-                onClick={scrollToContact}
-                className="px-6 py-3 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm shadow-xs hover:border-slate-300 hover:bg-slate-50 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
-              >
-                Get In Touch
-              </button>
-
-              <button
+                type="button"
                 onClick={handleCopyEmail}
-                title="Copy email to clipboard"
-                className="px-4 py-3 rounded-xl border font-medium text-xs flex items-center gap-1.5 transition-all duration-200 active:scale-95"
-                style={{
-                  backgroundColor: `${theme.color}10`,
-                  borderColor: `${theme.color}35`,
-                  color: theme.primaryHex,
-                }}
+                className="px-3.5 py-2.5 rounded-xl bg-[#12151B] hover:bg-[#141820] border border-white/[0.08] hover:border-white/[0.16] text-[#9299A6] hover:text-[#F5F7FA] font-mono text-xs transition-all flex items-center gap-2"
+                title="Copy email address"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? "Copied!" : "pratyaksh1594@gmail.com"}
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <span className="text-emerald-400">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5 text-[#656D7A]" />
+                    <span className="hidden sm:inline">{profile.email}</span>
+                    <span className="sm:hidden">Email</span>
+                  </>
+                )}
               </button>
             </div>
 
-            {/* Quick Metrics Bento Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-9 w-full max-w-2xl">
-              {stats.map((st, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col items-center sm:items-start text-center sm:text-left group"
-                >
-                  <div className="text-sm mb-1">{st.icon}</div>
-                  <p
-                    className="font-extrabold text-xl sm:text-2xl tracking-tight group-hover:scale-105 transition-transform"
-                    style={{ color: theme.primaryHex }}
-                  >
-                    {st.value}
-                  </p>
-                  <p className="text-slate-500 text-xs font-medium mt-0.5 leading-snug">
-                    {st.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* Social Links Row */}
-            <div className="mt-8 flex items-center gap-2.5 flex-wrap justify-center lg:justify-start">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1">
-                Find me on:
-              </span>
-              {socialLinks.map((link, i) => (
+            {/* Social Row */}
+            <div className="mt-7 flex items-center gap-2">
+              {socialLinks.map((link) => (
                 <a
-                  key={i}
-                  href={link.url}
+                  key={link.name}
+                  href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={link.name}
                   title={link.name}
-                  className={`p-2.5 rounded-xl bg-white border border-slate-200/90 text-slate-600 shadow-xs transition-all duration-200 hover:-translate-y-0.5 ${link.color}`}
+                  className="p-2.5 rounded-lg bg-[#12151B] hover:bg-[#141820] border border-white/[0.08] hover:border-white/[0.18] text-[#9299A6] hover:text-[#F5F7FA] transition-all duration-200"
                 >
                   {link.icon}
                 </a>
@@ -203,80 +183,104 @@ const Hero = () => {
             </div>
           </motion.div>
 
-          {/* Right Column: Avatar with Floating Tech Badges */}
+          {/* Right Column: Engineering Profile & Telemetry Surface */}
           <motion.div
-            variants={fadeIn("left", "spring", 0.2, 0.9)}
-            initial="hidden"
-            animate="show"
-            className="w-full lg:w-[42%] flex justify-center items-center relative"
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 w-full"
           >
-            <div className="relative">
-              {/* Subtle background dynamic ambient ring */}
-              <div
-                className="absolute -inset-4 rounded-[2.5rem] blur-2xl opacity-50 animate-pulse-subtle transition-all duration-500"
-                style={{
-                  background: `linear-gradient(135deg, ${theme.color}45, ${theme.secondaryHex || theme.color}25, transparent)`,
-                }}
-              />
-
-              {/* Main Avatar Container */}
-              <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[360px] lg:h-[360px] rounded-[2rem] p-2 bg-white border border-slate-200 shadow-xl overflow-hidden group">
-                <img
-                  src={mypic}
-                  alt="Pratyaksh"
-                  className="w-full h-full object-cover rounded-[1.6rem] group-hover:scale-105 transition-transform duration-500"
-                />
+            <div className="rounded-2xl bg-[#12151B] border border-white/[0.09] shadow-surface overflow-hidden">
+              {/* Top Window Strip */}
+              <div className="px-4 py-3 border-b border-white/[0.07] bg-[#0D0F13] flex items-center justify-between">
+                <div className="flex items-center gap-2 font-mono text-[11px] text-[#9299A6]">
+                  <Terminal className="w-3.5 h-3.5" style={{ color: theme.color }} />
+                  <span>engineer.profile</span>
+                </div>
+                <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-white/[0.05] border border-white/[0.08] text-[#9299A6]">
+                  v2026
+                </span>
               </div>
 
-              {/* Floating Badge 1: Software Engineer */}
-              <motion.div
-                animate={{ y: [-4, 4, -4] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-4 -left-4 sm:-left-6 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-lg px-3.5 py-2 rounded-2xl flex items-center gap-2.5"
-              >
-                <div
-                  className="w-7 h-7 rounded-lg flex items-center justify-center"
-                  style={{
-                    backgroundColor: `${theme.color}15`,
-                    color: theme.primaryHex,
-                  }}
-                >
-                  <Briefcase className="w-4 h-4" />
+              {/* Profile Header */}
+              <div className="p-5 sm:p-6">
+                <div className="flex items-center gap-4 pb-5 border-b border-white/[0.07]">
+                  <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-white/[0.12] bg-[#141820] shrink-0">
+                    <img
+                      src={mypic}
+                      alt="Pratyaksh"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="font-display text-lg font-semibold text-[#F5F7FA] tracking-tight">
+                      {profile.name}
+                    </h2>
+                    <p className="text-xs text-[#9299A6] mt-0.5 truncate">
+                      {profile.role}
+                    </p>
+                    <p className="font-mono text-[11px] text-[#656D7A] mt-1 truncate">
+                      {profile.education}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[11px] font-bold text-slate-800 leading-tight">Software Engineer</p>
-                  <p className="text-[10px] text-slate-500 font-medium">Full-Stack & AI</p>
-                </div>
-              </motion.div>
 
-              {/* Floating Badge 2: Amazon MLSS */}
-              <motion.div
-                animate={{ y: [4, -4, 4] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="absolute -bottom-4 -right-4 sm:-right-6 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-lg px-3.5 py-2 rounded-2xl flex items-center gap-2.5"
-              >
-                <div className="w-7 h-7 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
-                  <Award className="w-4 h-4" />
+                {/* 2x2 Key Engineering Metrics */}
+                <div className="grid grid-cols-2 gap-3 mt-5">
+                  {heroStats.map((item) => (
+                    <div
+                      key={item.label}
+                      className="p-3.5 rounded-xl bg-[#141820] border border-white/[0.07] hover:border-white/[0.14] transition-colors"
+                    >
+                      <p
+                        className="font-display text-2xl font-semibold tracking-tight"
+                        style={{ color: theme.color }}
+                      >
+                        {item.value}
+                      </p>
+                      <p className="text-[11px] text-[#9299A6] mt-1 leading-snug">
+                        {item.label}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-                <div>
-                  <p className="text-[11px] font-bold text-slate-800 leading-tight">Amazon MLSS</p>
-                  <p className="text-[10px] text-amber-600 font-semibold">Top 5% Nationwide</p>
-                </div>
-              </motion.div>
 
-              {/* Floating Badge 3: Fast Full-Stack */}
-              <motion.div
-                animate={{ y: [-3, 3, -3] }}
-                transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="hidden sm:flex absolute bottom-8 -left-8 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-lg px-3 py-1.5 rounded-full items-center gap-1.5 text-xs font-semibold text-slate-700"
-              >
-                <Sparkles className="w-3.5 h-3.5" style={{ color: theme.primaryHex }} />
-                RAG & Next.js
-              </motion.div>
+                {/* Core Focus Strip */}
+                <div className="mt-5 pt-4 border-t border-white/[0.07] flex items-center justify-between gap-2 text-[11px] font-mono text-[#656D7A]">
+                  <span>Focus</span>
+                  <span className="text-[#9299A6] text-right truncate">
+                    RAG · Agentic AI · Full-Stack Systems
+                  </span>
+                </div>
+              </div>
             </div>
           </motion.div>
-
         </div>
+
+        {/* Compact Technology & Expertise Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.2 }}
+          className="mt-14 sm:mt-16 pt-8 border-t border-white/[0.07]"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#656D7A] shrink-0">
+              Core Stack
+            </span>
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+              {coreStackStrip.map((tech) => (
+                <div
+                  key={tech.name}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#12151B] border border-white/[0.07] text-[#9299A6] hover:text-[#F5F7FA] hover:border-white/[0.15] transition-colors text-xs font-medium"
+                >
+                  <span className="text-[#9299A6]">{tech.icon}</span>
+                  <span>{tech.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

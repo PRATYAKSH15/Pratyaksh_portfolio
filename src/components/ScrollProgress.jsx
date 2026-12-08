@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTheme } from "../context/ThemeContext";
 
 const ScrollProgress = () => {
@@ -7,21 +7,26 @@ const ScrollProgress = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height =
+        document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
       setScrollWidth(scrolled);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 w-full h-[3px] bg-transparent z-50 pointer-events-none">
+    <div className="fixed top-0 left-0 w-full h-[2px] bg-transparent z-50 pointer-events-none">
       <div
-        className={`h-full bg-gradient-to-r ${theme.gradientClass} transition-all duration-150 ease-out`}
-        style={{ width: `${scrollWidth}%` }}
+        className="h-full transition-[width] duration-150 ease-out"
+        style={{
+          width: `${scrollWidth}%`,
+          background: `linear-gradient(90deg, ${theme.color}, ${theme.secondary})`,
+        }}
       />
     </div>
   );
